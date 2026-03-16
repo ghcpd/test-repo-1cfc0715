@@ -1,0 +1,26 @@
+## SVG attributes with underscores not converted to dashes
+
+When creating SVG elements with keyword arguments like `stroke_width`, `fill_opacity`, or `font_size`, the attribute names are rendered with underscores instead of being converted to the proper SVG dashed form.
+
+### Steps to reproduce
+
+```python
+from dominate.svg import circle
+
+c = circle(cx=50, cy=50, r=40, stroke_width=2)
+print(c)
+```
+
+### Expected output
+```html
+<circle cx="50" cy="50" r="40" stroke-width="2"></circle>
+```
+
+### Actual output
+```html
+<circle cx="50" cy="50" r="40" stroke_width="2"></circle>
+```
+
+The `stroke_width` should be rendered as `stroke-width` in the HTML output, since that is the correct SVG attribute name. This also affects other SVG presentation attributes like `fill_opacity`, `stroke_dasharray`, `font_size`, etc. Normal HTML attributes like `data_*` and `aria_*` are not affected — only SVG-specific dashed attributes.
+
+This appears to be a regression — it was working correctly before.
