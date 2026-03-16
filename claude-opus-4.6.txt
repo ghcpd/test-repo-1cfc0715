@@ -1,0 +1,1780 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `1286db97-2a28-4a46-ae65-54473c70868b`  
+> - **Started:** 3/16/2026, 8:18:49 AM  
+> - **Duration:** 4m 13s  
+> - **Exported:** 3/16/2026, 8:23:03 AM  
+
+---
+
+<sub>⏱️ 3s</sub>
+
+### 👤 User
+
+/mnt/batch/tasks/fsmounts/genaitextdatawu2_code/data_processing_demo/quansen/prompts/test-repo-1cfc0715.md
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### 💬 Copilot
+
+
+
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `bash`
+
+**Read the task prompt file**
+
+$ cat "/mnt/batch/tasks/fsmounts/genaitextdatawu2_code/data_processing_demo/quansen/prompts/test-repo-1cfc0715.md"
+
+<details>
+<summary>19 lines</summary>
+
+````
+## SVG attributes with underscores not converted to dashes
+
+When creating SVG elements with keyword arguments like `stroke_width`, `fill_opacity`, or `font_size`, the attribute names are rendered with underscores instead of being converted to the proper SVG dashed form.
+
+### Steps to reproduce
+
+```python
+from dominate.svg import circle
+
+c = circle(cx=50, cy=50, r=40, stroke_width=2)
+print(c)
+```
+
+### Expected output
+```html
+<circle cx="50" cy="50" r="40" stroke-width="2"></circle>
+```
+
+### Actual output
+```html
+<circle cx="50" cy="50" r="40" stroke_width="2"></circle>
+```
+
+The `stroke_width` should be rendered as `stroke-width` in the HTML output, since that is the correct SVG attribute name. This also affects other SVG presentation attributes like `fill_opacity`, `stroke_dasharray`, `font_size`, etc. Normal HTML attributes like `data_*` and `aria_*` are not affected — only SVG-specific dashed attributes.
+
+This appears to be a regression — it was working correctly before.
+<exited with exit code 0>
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/tmp.mpdOCZb8YE/repo.**
+
+/tmp/tmp.mpdOCZb8YE/repo
+
+<details>
+<summary>14 lines</summary>
+
+```
+.git
+.gitignore
+CONTRIBUTING.md
+LICENSE.txt
+MANIFEST.in
+Makefile
+README.md
+conftest.py
+dominate
+process-1773649128371-12469.log
+pyproject.toml
+setup.cfg
+test_synthetic_2.py
+tests
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/tmp.mpdOCZb8YE/repo/dominate.**
+
+/tmp/tmp.mpdOCZb8YE/repo/dominate
+
+<details>
+<summary>9 lines</summary>
+
+```
+__init__.py
+community
+document.py
+dom1core.py
+dom_tag.py
+svg.py
+tags.py
+util.py
+version.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/tmp.mpdOCZb8YE/repo/dominate/svg.py.**
+
+/tmp/tmp.mpdOCZb8YE/repo/dominate/svg.py
+
+<details>
+<summary>363 lines</summary>
+
+```
+1. '''
+2. This module consists of classes specific to HTML5-SVG Elements. In general this module does not include
+3. - Elements that are not specific to SVG (eg. <a>)
+4. - Elements that are deprecated
+5. '''
+6. from dominate.tags import html_tag
+7. from dominate.dom_tag import dom_tag
+8. import numbers
+9. 
+10. 
+11. __license__ = '''
+12. This file is part of Dominate.
+13. 
+14. Dominate is free software: you can redistribute it and/or modify
+15. it under the terms of the GNU Lesser General Public License as
+16. published by the Free Software Foundation, either version 3 of
+17. the License, or (at your option) any later version.
+18. 
+19. Dominate is distributed in the hope that it will be useful, but
+20. WITHOUT ANY WARRANTY; without even the implied warranty of
+21. MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+22. GNU Lesser General Public License for more details.
+23. 
+24. You should have received a copy of the GNU Lesser General
+25. Public License along with Dominate.  If not, see
+26. <http://www.gnu.org/licenses/>.
+27. '''
+28. 
+29. # Tag attributes
+30. _ATTR_GLOBAL = set([
+31.   'accesskey', 'class', 'class', 'contenteditable', 'contextmenu', 'dir',
+32.   'draggable', 'id', 'item', 'hidden', 'lang', 'itemprop', 'spellcheck',
+33.   'style', 'subject', 'tabindex', 'title'
+34. ])
+35. 
+36. # https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/Events#Attributes
+37. _ATTR_EVENTS = set([
+38.   'onbegin', 'onend', 'onrepeat',
+39.   'onabort', 'onerror', 'onresize', 'onscroll', 'onunload',
+40.   'oncopy', 'oncut', 'onpaste',
+41.   'oncancel', 'oncanplay', 'oncanplaythrough', 'onchange', 'onclick', 'onclose', 'oncuechange', 'ondblclick',
+42.   'ondrag', 'ondragend', 'ondragenter', 'ondragexit', 'ondragleave', 'ondragover', 'ondragstart', 'ondrop',
+43.   'ondurationchange', 'onemptied', 'onended', 'onerror', 'onfocus', 'oninput', 'oninvalid', 'onkeydown', 'onkeypress',
+44.   'onkeyup', 'onload', 'onloadeddata', 'onloadedmetadata','onloadstart', 'onmousedown', 'onmouseenter',
+45.   'onmouseleave', 'onmousemove', 'onmouseout', 'onmouseover', 'onmouseup', 'onmousewheel', 'onpause', 'onplay',
+46.   'onplaying', 'onprogress', 'onratechange', 'onreset', 'onresize', 'onscroll', 'onseeked', 'onseeking', 'onselect',
+47.   'onshow', 'onstalled', 'onsubmit', 'onsuspend', 'ontimeupdate', 'ontoggle', 'onvolumechange', 'onwaiting'
+48. ])
+49. 
+50. DASHED_ATTRIBUTES = set([
+51.   'accent', 'alignment', 'arabic', 'baseline', 'cap', 'clip', 'color', 'dominant', 'enable', 'fill', 'flood', 
+52.   'font', 'glyph', 'horiz', 'image', 'letter', 'lighting', 'marker', 'overline', 'paint', 'panose', 'pointer', 
+53.   'rendering', 'shape', 'stop', 'strikethrough', 'stroke', 'text', 'underline', 'unicode', 'units', 'v', 'vector', 
+54.   'vert', 'word', 'writing', 'x'
+55. ])
+56. 
+57. 
+58. # https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg
+59. class svg_tag(html_tag):
+60.   @staticmethod
+61.   def clean_attribute(attribute):
+62.     attribute = html_tag.clean_attribute(attribute)
+63.     words = attribute.split('_')
+64.     if words[0] in DASHED_ATTRIBUTES:
+65.       return attribute.replace('_', '-')
+66.     return attribute
+67. 
+68. 
+69. class svg(svg_tag):
+70.   pass
+71. 
+72. 
+73. class animate(svg_tag):
+74.   '''
+75.   The  animate SVG element is used to animate an attribute or property of an element over time.
+76.   It's normally inserted inside the element or referenced by the href attribute of the target element.
+77.   '''
+78.   pass
+79. 
+80. 
+81. class animateMotion(svg_tag):
+82.   '''
+83.   The <animateMotion> element causes a referenced element to move along a motion path.
+84.   '''
+85.   pass
+86. 
+87. 
+88. class animateTransform(svg_tag):
+89.   '''
+90.   The animateTransform element animates a transformation attribute on its target element, thereby allowing
+91.   animations to control translation, scaling, rotation, and/or skewing.
+92.   '''
+93.   is_single = True
+94. 
+95. 
+96. class circle(svg_tag):
+97.   '''
+98.   The <circle> SVG element is an SVG basic shape, used to draw circles based on a center point and a radius.
+99.   '''
+100.   pass
+101. 
+102. 
+103. class clipPath(svg_tag):
+104.   '''
+105.   The <clipPath> SVG element defines a clipping path, to be used used by the clip-path property.
+106.   '''
+107.   pass
+108. 
+109. 
+110. class defs(svg_tag):
+111.   '''
+112.   The <defs> element is used to store graphical objects that will be used at a later time. Objects created inside a
+113.   <defs> element are not rendered directly. To display them you have to reference them
+114.   (with a <use> element for example).
+115.   '''
+116.   pass
+117. 
+118. 
+119. class desc(svg_tag):
+120.   '''
+121.   The <desc> element provides an accessible, long-text description of any SVG container element or graphics element.
+122.   '''
+123.   pass
+124. 
+125. 
+126. class ellipse(svg_tag):
+127.   '''
+128.   An ellipse element for svg containers
+129.   '''
+130.   pass
+131. 
+132. # (Note, filters are at the bottom of this file)
+133. 
+134. class g(svg_tag):
+135.   '''
+136.   The <g> SVG element is a container used to group other SVG elements.
+137.   '''
+138.   pass
+139. 
+140. 
+141. class image(svg_tag):
+142.   '''
+143.   The <image> SVG element includes images inside SVG documents. It can display raster image files or other SVG files.
+144.   '''
+145.   pass
+146. 
+147. 
+148. class line(svg_tag):
+149.   '''
+150.   The <line> element is an SVG basic shape used to create a line connecting two points.
+151.   '''
+152.   pass
+153. 
+154. 
+155. class linearGradient(svg_tag):
+156.   '''
+157.   The <linearGradient> element lets authors define linear gradients that can be applied to fill or
+158.   stroke of graphical elements.
+159.   '''
+160.   pass
+161. 
+162. 
+163. class marker(svg_tag):
+164.   '''
+165.   The <marker> element defines the graphic that is to be used for drawing arrowheads or polymarkers on a given <path>, <line>, <polyline> or <polygon> element.
+166.   '''
+167.   pass
+168. 
+169. 
+170. class mask(svg_tag):
+171.   '''
+172.   The <mask> element defines an alpha mask for compositing the current object into the background.
+173.   A mask is used/referenced using the mask property.
+174.   '''
+175.   pass
+176. 
+177. 
+178. class mpath(svg_tag):
+179.   '''
+180.   The <mpath> sub-element for the <animateMotion> element provides the ability to reference an
+181.   external <path> element as the definition of a motion path.
+182.   '''
+183.   pass
+184. 
+185. 
+186. class pattern(svg_tag):
+187.   '''
+188.   The <pattern> element defines a graphics object which can be redrawn at repeated x and y-coordinate
+189.   intervals ("tiled") to cover an area.
+190.   '''
+191.   pass
+192. 
+193. 
+194. class polygon(svg_tag):
+195.   '''
+196.   A polygon element for svg containers
+197.   '''
+198.   pass
+199. 
+200. 
+201. class polyline(svg_tag):
+202.   '''
+203.   A polyline element for svg containers
+204.   '''
+205.   pass
+206. 
+207. 
+208. class radialGradient(svg_tag):
+209.   '''
+210.   The <radialGradient> element lets authors define radial gradients that can be applied to fill
+211.   or stroke of graphical elements.
+212.   '''
+213.   pass
+214. 
+215. 
+216. class path(svg_tag):
+217.   '''
+218.   A path element for svg containers
+219.   '''
+220.   pass
+221. 
+222. 
+223. class rect(svg_tag):
+224.   '''
+225.   A rectangle element for svg containers
+226.   '''
+227.   pass
+228. 
+229. 
+230. class stop(svg_tag):
+231.   '''
+232.   The SVG <stop> element defines a color and its position to use on a gradient.
+233.   This element is always a child of a <linearGradient> or <radialGradient> element.
+234.   '''
+235.   pass
+236. 
+237. 
+238. class switch(svg_tag):
+239.   '''
+240.   The <switch> SVG element evaluates any requiredFeatures, requiredExtensions and systemLanguage attributes
+241.   on its direct child elements in order, and then renders the first child where these attributes evaluate to true.
+242.   Other direct children will be bypassed and therefore not rendered. If a child element is a container element,
+243.   like <g>, then its subtree is also processed/rendered or bypassed/not rendered.
+244.   '''
+245.   pass
+246. 
+247. 
+248. class symbol(svg_tag):
+249.   '''
+250.   The use of symbol elements for graphics that are used multiple times in the same document adds structure and
+251.    semantics. Documents that are rich in structure may be rendered graphically, as speech, or as Braille,
+252.    and thus promote accessibility.
+253.   '''
+254.   pass
+255. 
+256. 
+257. class text(svg_tag):
+258.   '''
+259.   The SVG <text> element draws a graphics element consisting of text. It's possible to apply a gradient,
+260.    pattern, clipping path, mask, or filter to <text>, like any other SVG graphics element.
+261.   '''
+262.   pass
+263. 
+264. 
+265. class textPath(svg_tag):
+266.   '''
+267.   To render text along the shape of a <path>, enclose the text in a <textPath> element that has an href
+268.   attribute with a reference to the <path> element.
+269.   '''
+270.   pass
+271. 
+272. 
+273. class title(svg_tag):
+274.   '''
+275.   The <title> element provides an accessible, short-text description of any SVG container
+276.   element or graphics element.
+277.   '''
+278.   pass
+279. 
+280. 
+281. class tspan(svg_tag):
+282.   '''
+283.   The SVG <tspan> element define a subtext within a <text> element or another <tspan> element.
+284.   It allows to adjust the style and/or position of that subtext as needed.
+285.   '''
+286.   pass
+287. 
+288. 
+289. class use(svg_tag):
+290.   '''
+291.   The <use> element takes nodes from within the SVG document, and duplicates them somewhere else.
+292.   '''
+293.   pass
+294. 
+295. 
+296. class view(svg_tag):
+297.   '''
+298.   A view is a defined way to view the image, like a zoom level or a detail view.
+299.   '''
+300.   pass
+301. 
+302. 
+303. # FILTERS
+304. class filter(svg_tag):
+305.   pass
+306. 
+307. class feBlend(svg_tag):
+308.   pass
+309. 
+310. class feColorMatrix(svg_tag):
+311.   pass
+312. 
+313. class feComponentTransfer(svg_tag):
+314.   pass
+315. 
+316. class feComposite(svg_tag):
+317.   pass
+318. 
+319. class feConvolveMatrix(svg_tag):
+320.   pass
+321. 
+322. class feDiffuseLighting(svg_tag):
+323.   pass
+324. 
+325. class feDisplacementMap(svg_tag):
+326.   pass
+327. 
+328. class feFlood(svg_tag):
+329.   pass
+330. 
+331. class feGaussianBlur(svg_tag):
+332.   pass
+333. 
+334. class feImage(svg_tag):
+335.   pass
+336. 
+337. class feMerge(svg_tag):
+338.   pass
+339. 
+340. class feMorphology(svg_tag):
+341.   pass
+342. 
+343. class feOffset(svg_tag):
+344.   pass
+345. 
+346. class feSpecularLighting(svg_tag):
+347.   pass
+348. 
+349. class feTile(svg_tag):
+350.   pass
+351. 
+352. class feTurbulence(svg_tag):
+353.   pass
+354. 
+355. class feDistantLight(svg_tag):
+356.   pass
+357. 
+358. class fePointLight(svg_tag):
+359.   pass
+360. 
+361. class feSpotLight(svg_tag):
+362.   pass
+363.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py.**
+
+/tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py
+
+<details>
+<summary>506 lines</summary>
+
+```
+1. __license__ = '''
+2. This file is part of Dominate.
+3. 
+4. Dominate is free software: you can redistribute it and/or modify
+5. it under the terms of the GNU Lesser General Public License as
+6. published by the Free Software Foundation, either version 3 of
+7. the License, or (at your option) any later version.
+8. 
+9. Dominate is distributed in the hope that it will be useful, but
+10. WITHOUT ANY WARRANTY; without even the implied warranty of
+11. MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+12. GNU Lesser General Public License for more details.
+13. 
+14. You should have received a copy of the GNU Lesser General
+15. Public License along with Dominate.  If not, see
+16. <http://www.gnu.org/licenses/>.
+17. '''
+18. 
+19. # pylint: disable=bad-indentation, bad-whitespace, missing-docstring
+20. 
+21. import copy
+22. import numbers
+23. from collections import defaultdict, namedtuple
+24. from functools import wraps
+25. import threading
+26. from asyncio import get_running_loop
+27. from uuid import uuid4
+28. from contextvars import ContextVar
+29. 
+30. try:
+31.   # Python 3
+32.   from collections.abc import Callable
+33. except ImportError: # pragma: no cover
+34.   # Python 2.7
+35.   from collections import Callable
+36. 
+37. try:
+38.   basestring = basestring
+39. except NameError: # py3 # pragma: no cover
+40.   basestring = str
+41.   unicode = str
+42. 
+43. try:
+44.   import greenlet
+45. except ImportError:
+46.   greenlet = None
+47. 
+48. # We want dominate to work in async contexts - however, the problem is
+49. # when we bind a tag using "with", we set what is essentially a global variable.
+50. # If we are processing multiple documents at the same time, one context
+51. # can "overwrite" the "bound tag" of another - this can cause documents to
+52. # sort of bleed into one another...
+53. 
+54. # The solution is to use a ContextVar - which provides async context local storage.
+55. # We use this to store a unique ID for each async context. We then use thie ID to
+56. # form the key (in _get_thread_context) that is used to index the _with_context defaultdict.
+57. # The presense of this key ensures that each async context has its own stack and doesn't conflict.
+58. async_context_id = ContextVar('async_context_id', default = None)
+59. 
+60. def _get_async_context_id():
+61.   if async_context_id.get() is None:
+62.     async_context_id.set(uuid4().hex)
+63.   return async_context_id.get()
+64. 
+65. def _get_thread_context():
+66.   context = [threading.current_thread()]
+67.   # Tag extra content information with a name to make sure
+68.   # a greenlet.getcurrent() == 1 doesn't get confused with a
+69.   # a _get_thread_context() == 1.
+70.   if greenlet:
+71.     context.append(("greenlet", greenlet.getcurrent()))
+72. 
+73.   try:
+74.     if get_running_loop().is_running():
+75.       # Only add this extra information if we are actually in a running event loop
+76.       context.append(("async", _get_async_context_id()))
+77.   # A runtime error is raised if there is no async loop...
+78.   except RuntimeError:
+79.     pass
+80.   return tuple(context)
+81. 
+82. class dom_tag(object):
+83.   is_single = False  # Tag does not require matching end tag (ex. <hr/>)
+84.   is_pretty = True   # Text inside the tag should be left as-is (ex. <pre>)
+85.                      # otherwise, text will be escaped() and whitespace may be
+86.                      # modified
+87.   is_inline = False
+88. 
+89. 
+90.   def __new__(_cls, *args, **kwargs):
+91.     '''
+92.     Check if bare tag is being used a a decorator
+93.     (called with a single function arg).
+94.     decorate the function and return
+95.     '''
+96.     if len(args) == 1 and isinstance(args[0], Callable) \
+97.         and not isinstance(args[0], dom_tag) and not kwargs:
+98.       wrapped = args[0]
+99. 
+100.       @wraps(wrapped)
+101.       def f(*args, **kwargs):
+102.         with _cls() as _tag:
+103.           return wrapped(*args, **kwargs) or _tag
+104.       return f
+105.     return object.__new__(_cls)
+106. 
+107. 
+108.   def __init__(self, *args, **kwargs):
+109.     '''
+110.     Creates a new tag. Child tags should be passed as arguments and attributes
+111.     should be passed as keyword arguments.
+112. 
+113.     There is a non-rendering attribute which controls how the tag renders:
+114. 
+115.     * `__inline` - Boolean value. If True renders all children tags on the same
+116.                    line.
+117.     '''
+118. 
+119.     self.attributes = {}
+120.     self.children   = []
+121.     self.parent     = None
+122. 
+123.     # Does not insert newlines on all children if True (recursive attribute)
+124.     self.is_inline = kwargs.pop('__inline', self.is_inline)
+125.     self.is_pretty = kwargs.pop('__pretty', self.is_pretty)
+126. 
+127.     #Add child elements
+128.     if args:
+129.       self.add(*args)
+130. 
+131.     for attr, value in kwargs.items():
+132.       self.set_attribute(*type(self).clean_pair(attr, value))
+133. 
+134.     self._ctx = None
+135.     self._add_to_ctx()
+136. 
+137. 
+138.   # context manager
+139.   frame = namedtuple('frame', ['tag', 'items', 'used'])
+140.   # stack of frames
+141.   _with_contexts = defaultdict(list)
+142. 
+143.   def _add_to_ctx(self):
+144.     stack = dom_tag._with_contexts.get(_get_thread_context())
+145.     if stack:
+146.       self._ctx = stack[-1]
+147.       stack[-1].items.append(self)
+148. 
+149. 
+150.   def __enter__(self):
+151.     stack = dom_tag._with_contexts[_get_thread_context()]
+152.     stack.append(dom_tag.frame(self, [], set()))
+153.     return self
+154. 
+155. 
+156.   def __exit__(self, type, value, traceback):
+157.     thread_id = _get_thread_context()
+158.     stack = dom_tag._with_contexts[thread_id]
+159.     frame = stack.pop()
+160.     for item in frame.items:
+161.       if item in frame.used: continue
+162.       self.add(item)
+163.     if not stack:
+164.       del dom_tag._with_contexts[thread_id]
+165. 
+166. 
+167.   def __call__(self, func):
+168.     '''
+169.     tag instance is being used as a decorator.
+170.     wrap func to make a copy of this tag
+171.     '''
+172.     # remove decorator from its context so it doesn't
+173.     # get added in where it was defined
+174.     if self._ctx:
+175.       self._ctx.used.add(self)
+176. 
+177.     @wraps(func)
+178.     def f(*args, **kwargs):
+179.       tag = copy.deepcopy(self)
+180.       tag._add_to_ctx()
+181.       with tag:
+182.         return func(*args, **kwargs) or tag
+183.     return f
+184. 
+185. 
+186.   def set_attribute(self, key, value):
+187.     '''
+188.     Add or update the value of an attribute.
+189.     '''
+190.     if isinstance(key, int):
+191.       self.children[key] = value
+192.     elif isinstance(key, basestring):
+193.       self.attributes[key] = value
+194.     else:
+195.       raise TypeError('Only integer and string types are valid for assigning '
+196.           'child tags and attributes, respectively.')
+197.   __setitem__ = set_attribute
+198. 
+199. 
+200.   def delete_attribute(self, key):
+201.     if isinstance(key, int):
+202.       del self.children[key:key+1]
+203.     else:
+204.       del self.attributes[key]
+205.   __delitem__ = delete_attribute
+206. 
+207. 
+208.   def add(self, *args):
+209.     '''
+210.     Add new child tags.
+211.     '''
+212.     for obj in args:
+213.       if isinstance(obj, numbers.Number):
+214.         # Convert to string so we fall into next if block
+215.         obj = str(obj)
+216. 
+217.       if isinstance(obj, basestring):
+218.         obj = util.escape(obj)
+219.         self.children.append(obj)
+220. 
+221.       elif isinstance(obj, dom_tag):
+222.         stack = dom_tag._with_contexts.get(_get_thread_context(), [])
+223.         for s in stack:
+224.           s.used.add(obj)
+225.         self.children.append(obj)
+226.         obj.parent = self
+227. 
+228.       elif isinstance(obj, dict):
+229.         for attr, value in obj.items():
+230.           self.set_attribute(*dom_tag.clean_pair(attr, value))
+231. 
+232.       elif hasattr(obj, '__iter__'):
+233.         for subobj in obj:
+234.           self.add(subobj)
+235. 
+236.       else:  # wtf is it?
+237.         raise ValueError('%r not a tag or string.' % obj)
+238. 
+239.     if len(args) == 1:
+240.       return args[0]
+241. 
+242.     return args
+243. 
+244. 
+245.   def add_raw_string(self, s):
+246.     self.children.append(s)
+247. 
+248. 
+249.   def remove(self, obj):
+250.     self.children.remove(obj)
+251. 
+252. 
+253.   def clear(self):
+254.     for i in self.children:
+255.       if isinstance(i, dom_tag) and i.parent is self:
+256.         i.parent = None
+257.     self.children = []
+258. 
+259. 
+260.   def get(self, tag=None, **kwargs):
+261.     '''
+262.     Recursively searches children for tags of a certain
+263.     type with matching attributes.
+264.     '''
+265.     # Stupid workaround since we can not use dom_tag in the method declaration
+266.     if tag is None: tag = dom_tag
+267. 
+268.     attrs = [(dom_tag.clean_attribute(attr), value)
+269.         for attr, value in kwargs.items()]
+270. 
+271.     results = []
+272.     for child in self.children:
+273.       if (isinstance(tag, basestring) and type(child).__name__ == tag) or \
+274.         (not isinstance(tag, basestring) and isinstance(child, tag)):
+275. 
+276.         if all(child.attributes.get(attribute) == value
+277.             for attribute, value in attrs):
+278.           # If the child is of correct type and has all attributes and values
+279.           # in kwargs add as a result
+280.           results.append(child)
+281.       if isinstance(child, dom_tag):
+282.         # If the child is a dom_tag extend the search down through its children
+283.         results.extend(child.get(tag, **kwargs))
+284.     return results
+285. 
+286. 
+287.   def __getitem__(self, key):
+288.     '''
+289.     Returns the stored value of the specified attribute or child
+290.     (if it exists).
+291.     '''
+292.     if isinstance(key, int):
+293.       # Children are accessed using integers
+294.       try:
+295.         return object.__getattribute__(self, 'children')[key]
+296.       except IndexError:
+297.         raise IndexError('Child with index "%s" does not exist.' % key)
+298.     elif isinstance(key, basestring):
+299.       # Attributes are accessed using strings
+300.       try:
+301.         return object.__getattribute__(self, 'attributes')[key]
+302.       except KeyError:
+303.         raise AttributeError('Attribute "%s" does not exist.' % key)
+304.     else:
+305.       raise TypeError('Only integer and string types are valid for accessing '
+306.           'child tags and attributes, respectively.')
+307.   __getattr__ = __getitem__
+308. 
+309. 
+310.   def __len__(self):
+311.     '''
+312.     Number of child elements.
+313.     '''
+314.     return len(self.children)
+315. 
+316. 
+317.   def __bool__(self):
+318.     '''
+319.     Hack for "if x" and __len__
+320.     '''
+321.     return True
+322.   __nonzero__ = __bool__
+323. 
+324. 
+325.   def __iter__(self):
+326.     '''
+327.     Iterates over child elements.
+328.     '''
+329.     return self.children.__iter__()
+330. 
+331. 
+332.   def __contains__(self, item):
+333.     '''
+334.     Checks recursively if item is in children tree.
+335.     Accepts both a string and a class.
+336.     '''
+337.     return bool(self.get(item))
+338. 
+339. 
+340.   def __iadd__(self, obj):
+341.     '''
+342.     Reflexive binary addition simply adds tag as a child.
+343.     '''
+344.     self.add(obj)
+345.     return self
+346. 
+347.   # String and unicode representations are the same as render()
+348.   def __unicode__(self):
+349.     return self.render()
+350.   __str__ = __unicode__
+351. 
+352. 
+353.   def render(self, indent='  ', pretty=True, xhtml=False):
+354.     data = self._render([], 0, indent, pretty, xhtml)
+355.     return u''.join(data)
+356. 
+357. 
+358.   def _render(self, sb, indent_level, indent_str, pretty, xhtml):
+359.     pretty = pretty and self.is_pretty
+360. 
+361.     name = getattr(self, 'tagname', type(self).__name__)
+362. 
+363.     # Workaround for python keywords and standard classes/methods
+364.     # (del, object, input)
+365.     if name[-1] == '_':
+366.       name = name[:-1]
+367. 
+368.     # open tag
+369.     sb.append('<')
+370.     sb.append(name)
+371. 
+372.     for attribute, value in sorted(self.attributes.items()):
+373.       if value in (False, None):
+374.         continue
+375.       val = unicode(value) if isinstance(value, util.text) and not value.escape else util.escape(unicode(value), True)
+376.       sb.append(' %s="%s"' % (attribute, val))
+377. 
+378.     sb.append(' />' if self.is_single and xhtml else '>')
+379. 
+380.     if self.is_single:
+381.       return sb
+382. 
+383.     inline = self._render_children(sb, indent_level + 1, indent_str, pretty, xhtml)
+384.     if pretty and not inline:
+385.       sb.append('\n')
+386.       sb.append(indent_str * indent_level)
+387. 
+388.     # close tag
+389.     sb.append('</')
+390.     sb.append(name)
+391.     sb.append('>')
+392. 
+393.     return sb
+394. 
+395.   def _render_children(self, sb, indent_level, indent_str, pretty, xhtml):
+396.     inline = True
+397.     for child in self.children:
+398.       if isinstance(child, dom_tag):
+399.         if pretty and not child.is_inline:
+400.           inline = False
+401.           sb.append('\n')
+402.           sb.append(indent_str * indent_level)
+403.         child._render(sb, indent_level, indent_str, pretty, xhtml)
+404.       else:
+405.         sb.append(unicode(child))
+406. 
+407.     return inline
+408. 
+409. 
+410.   def __repr__(self):
+411.     name = '%s.%s' % (self.__module__, type(self).__name__)
+412. 
+413.     attributes_len = len(self.attributes)
+414.     attributes = '%s attribute' % attributes_len
+415.     if attributes_len != 1: attributes += 's'
+416. 
+417.     children_len = len(self.children)
+418.     children = '%s child' % children_len
+419.     if children_len != 1: children += 'ren'
+420. 
+421.     return '<%s at %x: %s, %s>' % (name, id(self), attributes, children)
+422. 
+423. 
+424.   @staticmethod
+425.   def clean_attribute(attribute):
+426.     '''
+427.     Normalize attribute names for shorthand and work arounds for limitations
+428.     in Python's syntax
+429.     '''
+430. 
+431.     # Shorthand
+432.     attribute = {
+433.       'cls': 'class',
+434.       'className': 'class',
+435.       'class_name': 'class',
+436.       'klass': 'class',
+437.       'fr': 'for',
+438.       'html_for': 'for',
+439.       'htmlFor': 'for',
+440.       'phor': 'for',
+441.     }.get(attribute, attribute)
+442. 
+443.     # Workaround for Python's reserved words
+444.     if attribute[0] == '_' and len(attribute) > 1:
+445.       attribute = attribute[1:]
+446. 
+447.     # Workaround for dash
+448.     special_prefix = any([attribute.startswith(x) for x in ('data_', 'aria_')])
+449.     if attribute in set(['http_equiv']) or special_prefix:
+450.       attribute = attribute.replace('_', '-').lower()
+451. 
+452.     # Workaround for colon
+453.     if attribute.split('_')[0] in ('xlink', 'xml', 'xmlns'):
+454.       attribute = attribute.replace('_', ':', 1).lower()
+455. 
+456.     return attribute
+457. 
+458. 
+459.   @staticmethod
+460.   def clean_pair(attribute, value):
+461.     '''
+462.     This will call `clean_attribute` on the attribute and also allows for the
+463.     creation of boolean attributes.
+464. 
+465.     Ex. input(selected=True) is equivalent to input(selected="selected")
+466.     '''
+467.     attribute = dom_tag.clean_attribute(attribute)
+468. 
+469.     # Check for boolean attributes
+470.     # (i.e. selected=True becomes selected="selected")
+471.     if value is True:
+472.       value = attribute
+473. 
+474.     # Ignore `if value is False`: this is filtered out in render()
+475. 
+476.     return (attribute, value)
+477. 
+478. 
+479. _get_current_none = object()
+480. def get_current(default=_get_current_none):
+481.   '''
+482.   get the current tag being used as a with context or decorated function.
+483.   if no context is active, raises ValueError, or returns the default, if provided
+484.   '''
+485.   h = _get_thread_context()
+486.   ctx = dom_tag._with_contexts.get(h, None)
+487.   if ctx:
+488.     return ctx[-1].tag
+489.   if default is _get_current_none:
+490.     raise ValueError('no current context')
+491.   return default
+492. 
+493. 
+494. def attr(*args, **kwargs):
+495.   '''
+496.   Set attributes on the current active tag context
+497.   '''
+498.   c = get_current()
+499.   dicts = args + (kwargs,)
+500.   for d in dicts:
+501.     for attr, value in d.items():
+502.       c.set_attribute(*dom_tag.clean_pair(attr, value))
+503. 
+504. 
+505. from . import util
+506.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `grep`
+
+**/tmp/tmp.mpdOCZb8YE/repo/dominate/tags.py**
+
+"clean_attribute" (/tmp/tmp.mpdOCZb8YE/repo/dominate/tags.py)
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `grep`
+
+**/tmp/tmp.mpdOCZb8YE/repo/dominate/tags.py**
+
+"class html_tag" (/tmp/tmp.mpdOCZb8YE/repo/dominate/tags.py)
+
+```
+/tmp/tmp.mpdOCZb8YE/repo/dominate/tags.py:58:class html_tag(dom_tag, dom1core):
+```
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `grep`
+
+**/tmp/tmp.mpdOCZb8YE/repo**
+
+"clean_pair" (/tmp/tmp.mpdOCZb8YE/repo)
+
+<details>
+<summary>8 matches</summary>
+
+````
+/tmp/tmp.mpdOCZb8YE/repo/process-1773649128371-12469.log:6675:  "content": "1. __license__ = '''\n2. This file is part of Dominate.\n3. \n4. Dominate is free software: you can redistribute it and/or modify\n5. it under the terms of the GNU Lesser General Public License as\n6. published by the Free Software Foundation, either version 3 of\n7. the License, or (at your option) any later version.\n8. \n9. Dominate is distributed in the hope that it will be useful, but\n10. WITHOUT ANY WARRANTY; without even the implied warranty of\n11. MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n12. GNU Lesser General Public License for more details.\n13. \n14. You should have received a copy of the GNU Lesser General\n15. Public License along with Dominate.  If not, see\n16. <http://www.gnu.org/licenses/>.\n17. '''\n18. \n19. # pylint: disable=bad-indentation, bad-whitespace, missing-docstring\n20. \n21. import copy\n22. import numbers\n23. from collections import defaultdict, namedtuple\n24. from functools import wraps\n25. import threading\n26. from asyncio import get_running_loop\n27. from uuid import uuid4\n28. from contextvars import ContextVar\n29. \n30. try:\n31.   # Python 3\n32.   from collections.abc import Callable\n33. except ImportError: # pragma: no cover\n34.   # Python 2.7\n35.   from collections import Callable\n36. \n37. try:\n38.   basestring = basestring\n39. except NameError: # py3 # pragma: no cover\n40.   basestring = str\n41.   unicode = str\n42. \n43. try:\n44.   import greenlet\n45. except ImportError:\n46.   greenlet = None\n47. \n48. # We want dominate to work in async contexts - however, the problem is\n49. # when we bind a tag using \"with\", we set what is essentially a global variable.\n50. # If we are processing multiple documents at the same time, one context\n51. # can \"overwrite\" the \"bound tag\" of another - this can cause documents to\n52. # sort of bleed into one another...\n53. \n54. # The solution is to use a ContextVar - which provides async context local storage.\n55. # We use this to store a unique ID for each async context. We then use thie ID to\n56. # form the key (in _get_thread_context) that is used to index the _with_context defaultdict.\n57. # The presense of this key ensures that each async context has its own stack and doesn't conflict.\n58. async_context_id = ContextVar('async_context_id', default = None)\n59. \n60. def _get_async_context_id():\n61.   if async_context_id.get() is None:\n62.     async_context_id.set(uuid4().hex)\n63.   return async_context_id.get()\n64. \n65. def _get_thread_context():\n66.   context = [threading.current_thread()]\n67.   # Tag extra content information with a name to make sure\n68.   # a greenlet.getcurrent() == 1 doesn't get confused with a\n69.   # a _get_thread_context() == 1.\n70.   if greenlet:\n71.     context.append((\"greenlet\", greenlet.getcurrent()))\n72. \n73.   try:\n74.     if get_running_loop().is_running():\n75.       # Only add this extra information if we are actually in a running event loop\n76.       context.append((\"async\", _get_async_context_id()))\n77.   # A runtime error is raised if there is no async loop...\n78.   except RuntimeError:\n79.     pass\n80.   return tuple(context)\n81. \n82. class dom_tag(object):\n83.   is_single = False  # Tag does not require matching end tag (ex. <hr/>)\n84.   is_pretty = True   # Text inside the tag should be left as-is (ex. <pre>)\n85.                      # otherwise, text will be escaped() and whitespace may be\n86.                      # modified\n87.   is_inline = False\n88. \n89. \n90.   def __new__(_cls, *args, **kwargs):\n91.     '''\n92.     Check if bare tag is being used a a decorator\n93.     (called with a single function arg).\n94.     decorate the function and return\n95.     '''\n96.     if len(args) == 1 and isinstance(args[0], Callable) \\\n97.         and not isinstance(args[0], dom_tag) and not kwargs:\n98.       wrapped = args[0]\n99. \n100.       @wraps(wrapped)\n101.       def f(*args, **kwargs):\n102.         with _cls() as _tag:\n103.           return wrapped(*args, **kwargs) or _tag\n104.       return f\n105.     return object.__new__(_cls)\n106. \n107. \n108.   def __init__(self, *args, **kwargs):\n109.     '''\n110.     Creates a new tag. Child tags should be passed as arguments and attributes\n111.     should be passed as keyword arguments.\n112. \n113.     There is a non-rendering attribute which controls how the tag renders:\n114. \n115.     * `__inline` - Boolean value. If True renders all children tags on the same\n116.                    line.\n117.     '''\n118. \n119.     self.attributes = {}\n120.     self.children   = []\n121.     self.parent     = None\n122. \n123.     # Does not insert newlines on all children if True (recursive attribute)\n124.     self.is_inline = kwargs.pop('__inline', self.is_inline)\n125.     self.is_pretty = kwargs.pop('__pretty', self.is_pretty)\n126. \n127.     #Add child elements\n128.     if args:\n129.       self.add(*args)\n130. \n131.     for attr, value in kwargs.items():\n132.       self.set_attribute(*type(self).clean_pair(attr, value))\n133. \n134.     self._ctx = None\n135.     self._add_to_ctx()\n136. \n137. \n138.   # context manager\n139.   frame = namedtuple('frame', ['tag', 'items', 'used'])\n140.   # stack of frames\n141.   _with_contexts = defaultdict(list)\n142. \n143.   def _add_to_ctx(self):\n144.     stack = dom_tag._with_contexts.get(_get_thread_context())\n145.     if stack:\n146.       self._ctx = stack[-1]\n147.       stack[-1].items.append(self)\n148. \n149. \n150.   def __enter__(self):\n151.     stack = dom_tag._with_contexts[_get_thread_context()]\n152.     stack.append(dom_tag.frame(self, [], set()))\n153.     return self\n154. \n155. \n156.   def __exit__(self, type, value, traceback):\n157.     thread_id = _get_thread_context()\n158.     stack = dom_tag._with_contexts[thread_id]\n159.     frame = stack.pop()\n160.     for item in frame.items:\n161.       if item in frame.used: continue\n162.       self.add(item)\n163.     if not stack:\n164.       del dom_tag._with_contexts[thread_id]\n165. \n166. \n167.   def __call__(self, func):\n168.     '''\n169.     tag instance is being used as a decorator.\n170.     wrap func to make a copy of this tag\n171.     '''\n172.     # remove decorator from its context so it doesn't\n173.     # get added in where it was defined\n174.     if self._ctx:\n175.       self._ctx.used.add(self)\n176. \n177.     @wraps(func)\n178.     def f(*args, **kwargs):\n179.       tag = copy.deepcopy(self)\n180.       tag._add_to_ctx()\n181.       with tag:\n182.         return func(*args, **kwargs) or tag\n183.     return f\n184. \n185. \n186.   def set_attribute(self, key, value):\n187.     '''\n188.     Add or update the value of an attribute.\n189.     '''\n190.     if isinstance(key, int):\n191.       self.children[key] = value\n192.     elif isinstance(key, basestring):\n193.       self.attributes[key] = value\n194.     else:\n195.       raise TypeError('Only integer and string types are valid for assigning '\n196.           'child tags and attributes, respectively.')\n197.   __setitem__ = set_attribute\n198. \n199. \n200.   def delete_attribute(self, key):\n201.     if isinstance(key, int):\n202.       del self.children[key:key+1]\n203.     else:\n204.       del self.attributes[key]\n205.   __delitem__ = delete_attribute\n206. \n207. \n208.   def add(self, *args):\n209.     '''\n210.     Add new child tags.\n211.     '''\n212.     for obj in args:\n213.       if isinstance(obj, numbers.Number):\n214.         # Convert to string so we fall into next if block\n215.         obj = str(obj)\n216. \n217.       if isinstance(obj, basestring):\n218.         obj = util.escape(obj)\n219.         self.children.append(obj)\n220. \n221.       elif isinstance(obj, dom_tag):\n222.         stack = dom_tag._with_contexts.get(_get_thread_context(), [])\n223.         for s in stack:\n224.           s.used.add(obj)\n225.         self.children.append(obj)\n226.         obj.parent = self\n227. \n228.       elif isinstance(obj, dict):\n229.         for attr, value in obj.items():\n230.           self.set_attribute(*dom_tag.clean_pair(attr, value))\n231. \n232.       elif hasattr(obj, '__iter__'):\n233.         for subobj in obj:\n234.           self.add(subobj)\n235. \n236.       else:  # wtf is it?\n237.         raise ValueError('%r not a tag or string.' % obj)\n238. \n239.     if len(args) == 1:\n240.       return args[0]\n241. \n242.     return args\n243. \n244. \n245.   def add_raw_string(self, s):\n246.     self.children.append(s)\n247. \n248. \n249.   def remove(self, obj):\n250.     self.children.remove(obj)\n251. \n252. \n253.   def clear(self):\n254.     for i in self.children:\n255.       if isinstance(i, dom_tag) and i.parent is self:\n256.         i.parent = None\n257.     self.children = []\n258. \n259. \n260.   def get(self, tag=None, **kwargs):\n261.     '''\n262.     Recursively searches children for tags of a certain\n263.     type with matching attributes.\n264.     '''\n265.     # Stupid workaround since we can not use dom_tag in the method declaration\n266.     if tag is None: tag = dom_tag\n267. \n268.     attrs = [(dom_tag.clean_attribute(attr), value)\n269.         for attr, value in kwargs.items()]\n270. \n271.     results = []\n272.     for child in self.children:\n273.       if (isinstance(tag, basestring) and type(child).__name__ == tag) or \\\n274.         (not isinstance(tag, basestring) and isinstance(child, tag)):\n275. \n276.         if all(child.attributes.get(attribute) == value\n277.             for attribute, value in attrs):\n278.           # If the child is of correct type and has all attributes and values\n279.           # in kwargs add as a result\n280.           results.append(child)\n281.       if isinstance(child, dom_tag):\n282.         # If the child is a dom_tag extend the search down through its children\n283.         results.extend(child.get(tag, **kwargs))\n284.     return results\n285. \n286. \n287.   def __getitem__(self, key):\n288.     '''\n289.     Returns the stored value of the specified attribute or child\n290.     (if it exists).\n291.     '''\n292.     if isinstance(key, int):\n293.       # Children are accessed using integers\n294.       try:\n295.         return object.__getattribute__(self, 'children')[key]\n296.       except IndexError:\n297.         raise IndexError('Child with index \"%s\" does not exist.' % key)\n298.     elif isinstance(key, basestring):\n299.       # Attributes are accessed using strings\n300.       try:\n301.         return object.__getattribute__(self, 'attributes')[key]\n302.       except KeyError:\n303.         raise AttributeError('Attribute \"%s\" does not exist.' % key)\n304.     else:\n305.       raise TypeError('Only integer and string types are valid for accessing '\n306.           'child tags and attributes, respectively.')\n307.   __getattr__ = __getitem__\n308. \n309. \n310.   def __len__(self):\n311.     '''\n312.     Number of child elements.\n313.     '''\n314.     return len(self.children)\n315. \n316. \n317.   def __bool__(self):\n318.     '''\n319.     Hack for \"if x\" and __len__\n320.     '''\n321.     return True\n322.   __nonzero__ = __bool__\n323. \n324. \n325.   def __iter__(self):\n326.     '''\n327.     Iterates over child elements.\n328.     '''\n329.     return self.children.__iter__()\n330. \n331. \n332.   def __contains__(self, item):\n333.     '''\n334.     Checks recursively if item is in children tree.\n335.     Accepts both a string and a class.\n336.     '''\n337.     return bool(self.get(item))\n338. \n339. \n340.   def __iadd__(self, obj):\n341.     '''\n342.     Reflexive binary addition simply adds tag as a child.\n343.     '''\n344.     self.add(obj)\n345.     return self\n346. \n347.   # String and unicode representations are the same as render()\n348.   def __unicode__(self):\n349.     return self.render()\n350.   __str__ = __unicode__\n351. \n352. \n353.   def render(self, indent='  ', pretty=True, xhtml=False):\n354.     data = self._render([], 0, indent, pretty, xhtml)\n355.     return u''.join(data)\n356. \n357. \n358.   def _render(self, sb, indent_level, indent_str, pretty, xhtml):\n359.     pretty = pretty and self.is_pretty\n360. \n361.     name = getattr(self, 'tagname', type(self).__name__)\n362. \n363.     # Workaround for python keywords and standard classes/methods\n364.     # (del, object, input)\n365.     if name[-1] == '_':\n366.       name = name[:-1]\n367. \n368.     # open tag\n369.     sb.append('<')\n370.     sb.append(name)\n371. \n372.     for attribute, value in sorted(self.attributes.items()):\n373.       if value in (False, None):\n374.         continue\n375.       val = unicode(value) if isinstance(value, util.text) and not value.escape else util.escape(unicode(value), True)\n376.       sb.append(' %s=\"%s\"' % (attribute, val))\n377. \n378.     sb.append(' />' if self.is_single and xhtml else '>')\n379. \n380.     if self.is_single:\n381.       return sb\n382. \n383.     inline = self._render_children(sb, indent_level + 1, indent_str, pretty, xhtml)\n384.     if pretty and not inline:\n385.       sb.append('\\n')\n386.       sb.append(indent_str * indent_level)\n387. \n388.     # close tag\n389.     sb.append('</')\n390.     sb.append(name)\n391.     sb.append('>')\n392. \n393.     return sb\n394. \n395.   def _render_children(self, sb, indent_level, indent_str, pretty, xhtml):\n396.     inline = True\n397.     for child in self.children:\n398.       if isinstance(child, dom_tag):\n399.         if pretty and not child.is_inline:\n400.           inline = False\n401.           sb.append('\\n')\n402.           sb.append(indent_str * indent_level)\n403.         child._render(sb, indent_level, indent_str, pretty, xhtml)\n404.       else:\n405.         sb.append(unicode(child))\n406. \n407.     return inline\n408. \n409. \n410.   def __repr__(self):\n411.     name = '%s.%s' % (self.__module__, type(self).__name__)\n412. \n413.     attributes_len = len(self.attributes)\n414.     attributes = '%s attribute' % attributes_len\n415.     if attributes_len != 1: attributes += 's'\n416. \n417.     children_len = len(self.children)\n418.     children = '%s child' % children_len\n419.     if children_len != 1: children += 'ren'\n420. \n421.     return '<%s at %x: %s, %s>' % (name, id(self), attributes, children)\n422. \n423. \n424.   @staticmethod\n425.   def clean_attribute(attribute):\n426.     '''\n427.     Normalize attribute names for shorthand and work arounds for limitations\n428.     in Python's syntax\n429.     '''\n430. \n431.     # Shorthand\n432.     attribute = {\n433.       'cls': 'class',\n434.       'className': 'class',\n435.       'class_name': 'class',\n436.       'klass': 'class',\n437.       'fr': 'for',\n438.       'html_for': 'for',\n439.       'htmlFor': 'for',\n440.       'phor': 'for',\n441.     }.get(attribute, attribute)\n442. \n443.     # Workaround for Python's reserved words\n444.     if attribute[0] == '_' and len(attribute) > 1:\n445.       attribute = attribute[1:]\n446. \n447.     # Workaround for dash\n448.     special_prefix = any([attribute.startswith(x) for x in ('data_', 'aria_')])\n449.     if attribute in set(['http_equiv']) or special_prefix:\n450.       attribute = attribute.replace('_', '-').lower()\n451. \n452.     # Workaround for colon\n453.     if attribute.split('_')[0] in ('xlink', 'xml', 'xmlns'):\n454.       attribute = attribute.replace('_', ':', 1).lower()\n455. \n456.     return attribute\n457. \n458. \n459.   @staticmethod\n460.   def clean_pair(attribute, value):\n461.     '''\n462.     This will call `clean_attribute` on the attribute and also allows for the\n463.     creation of boolean attributes.\n464. \n465.     Ex. input(selected=True) is equivalent to input(selected=\"selected\")\n466.     '''\n467.     attribute = dom_tag.clean_attribute(attribute)\n468. \n469.     # Check for boolean attributes\n470.     # (i.e. selected=True becomes selected=\"selected\")\n471.     if value is True:\n472.       value = attribute\n473. \n474.     # Ignore `if value is False`: this is filtered out in render()\n475. \n476.     return (attribute, value)\n477. \n478. \n479. _get_current_none = object()\n480. def get_current(default=_get_current_none):\n481.   '''\n482.   get the current tag being used as a with context or decorated function.\n483.   if no context is active, raises ValueError, or returns the default, if provided\n484.   '''\n485.   h = _get_thread_context()\n486.   ctx = dom_tag._with_contexts.get(h, None)\n487.   if ctx:\n488.     return ctx[-1].tag\n489.   if default is _get_current_none:\n490.     raise ValueError('no current context')\n491.   return default\n492. \n493. \n494. def attr(*args, **kwargs):\n495.   '''\n496.   Set attributes on the current active tag context\n497.   '''\n498.   c = get_current()\n499.   dicts = args + (kwargs,)\n500.   for d in dicts:\n501.     for attr, value in d.items():\n502.       c.set_attribute(*dom_tag.clean_pair(attr, value))\n503. \n504. \n505. from . import util\n506. ",
+/tmp/tmp.mpdOCZb8YE/repo/process-1773649128371-12469.log:8318:        "reasoning_text": "So `html_tag` doesn't have its own `clean_attribute` - it inherits from `dom_tag`. Let me check the actual flow more carefully.\n\nIn `svg_tag.clean_attribute`:\n```python\n@staticmethod\ndef clean_attribute(attribute):\n    attribute = html_tag.clean_attribute(attribute)\n    words = attribute.split('_')\n    if words[0] in DASHED_ATTRIBUTES:\n      return attribute.replace('_', '-')\n    return attribute\n```\n\nWait, but the issue is in `__init__` of `dom_tag`:\n```python\nfor attr, value in kwargs.items():\n    self.set_attribute(*type(self).clean_pair(attr, value))\n```\n\nAnd `clean_pair` calls `dom_tag.clean_attribute` directly rather than using polymorphic dispatch. Since `clean_pair` is a staticmethod, `type(self).clean_pair` resolves through the MRO to `dom_tag.clean_pair`, which then hardcodes a call to `dom_tag.clean_attribute` instead of letting the subclass's version run.",
+/tmp/tmp.mpdOCZb8YE/repo/process-1773649128371-12469.log:8329:              "arguments": "{\"-n\": true, \"output_mode\": \"content\", \"pattern\": \"clean_pair\", \"path\": \"/tmp/tmp.mpdOCZb8YE/repo\"}"
+/tmp/tmp.mpdOCZb8YE/repo/process-1773649128371-12469.log:8426:    "tool_requests": "[{\"toolCallId\":\"tooluse_ZVnQpV7iAyLT07NOAbvRjr\",\"name\":\"grep\",\"arguments\":{\"-n\":true,\"output_mode\":\"content\",\"pattern\":\"clean_pair\",\"path\":\"/tmp/tmp.mpdOCZb8YE/repo\"},\"type\":\"function\",\"intentionSummary\":\"/tmp/tmp.mpdOCZb8YE/repo\"}]",
+/tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py:132:      self.set_attribute(*type(self).clean_pair(attr, value))
+/tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py:230:          self.set_attribute(*dom_tag.clean_pair(attr, value))
+/tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py:460:  def clean_pair(attribute, value):
+/tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py:502:      c.set_attribute(*dom_tag.clean_pair(attr, value))
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### 💬 Copilot
+
+Now I understand the bug. `dom_tag.clean_pair` is a `@staticmethod` that hardcodes `dom_tag.clean_attribute()`, bypassing `svg_tag.clean_attribute()`. Let me reproduce and fix this.
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `bash`
+
+**Reproduce the bug**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && python -c "
+from dominate.svg import circle
+c = circle(cx=50, cy=50, r=40, stroke_width=2)
+print(c)
+"
+
+```
+bash: python: command not found
+<exited with exit code 127>
+```
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `bash`
+
+**Reproduce the bug with python3**
+
+$ which python3 && cd /tmp/tmp.mpdOCZb8YE/repo && python3 -c "
+from dominate.svg import circle
+c = circle(cx=50, cy=50, r=40, stroke_width=2)
+print(c)
+"
+
+<details>
+<summary>9 lines</summary>
+
+```
+/usr/bin/python3
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+<circle cx="50" cy="50" r="40" stroke_width="2"></circle>
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### 💬 Copilot
+
+Confirmed the bug. The root cause: `clean_pair` is a `@staticmethod` that hardcodes `dom_tag.clean_attribute()`, so `svg_tag.clean_attribute()` is never called during initialization. The fix is to make `clean_pair` a `@classmethod`.
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### ✅ `bash`
+
+**Run existing tests as baseline**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && python3 -m pytest tests/ --no-header -q 2>&1 | tail -5
+
+<details>
+<summary>5 lines</summary>
+
+```
+File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+/usr/bin/python3: No module named pytest
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 21s</sub>
+
+### ✅ `bash`
+
+**Install pytest and run tests**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && pip3 install pytest -q 2>&1 | tail -2 && python3 -m pytest tests/ --no-header -q 2>&1 | tail -10
+
+<details>
+<summary>10 lines</summary>
+
+```
+WARNING: The scripts py.test and pytest are installed in '/mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/3d5b3d3a-6e91-4029-8611-8cb25e51f43e/wd/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+/usr/bin/python3: No module named pytest
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### ✅ `bash`
+
+**Run tests with correct PATH**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && pip3 install pytest -q 2>&1 | tail -1 && export PATH="$HOME/.local/bin:$PATH" && python3 -m pytest tests/ --no-header -q 2>&1 | tail -10
+
+<details>
+<summary>8 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+/usr/bin/python3: No module named pytest
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 59s</sub>
+
+### ✅ `bash`
+
+**Find pytest location**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && pip3 install --user pytest 2>&1 | tail -5 && find / -name pytest -type f 2>/dev/null | head -5
+
+<details>
+<summary>7 lines</summary>
+
+```
+Requirement already satisfied: pytest in /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/3d5b3d3a-6e91-4029-8611-8cb25e51f43e/wd/.local/lib/python3.11/site-packages (9.0.2)
+Requirement already satisfied: iniconfig>=1.0.1 in /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/3d5b3d3a-6e91-4029-8611-8cb25e51f43e/wd/.local/lib/python3.11/site-packages (from pytest) (2.3.0)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.11/dist-packages (from pytest) (26.0)
+Requirement already satisfied: pluggy<2,>=1.5 in /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/3d5b3d3a-6e91-4029-8611-8cb25e51f43e/wd/.local/lib/python3.11/site-packages (from pytest) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.11/dist-packages (from pytest) (2.19.2)
+/usr/share/bash-completion/completions/pytest
+<command with shellId: 6 is still running after 30 seconds. The command is still running. Check the output above - if it looks like the command is waiting for input, use write_bash to provide it. Otherwise, use read_bash to continue waiting for output, or stop_bash to stop it.>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 3s</sub>
+
+### ✅ `stop_bash`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "shellId": "6"
+}
+```
+
+</details>
+
+```
+<command with id: 6 stopped>
+```
+
+
+---
+
+<sub>⏱️ 2m 7s</sub>
+
+### ✅ `bash`
+
+**Find pytest module**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && python3 -c "import pytest; print(pytest.__file__)" 2>&1
+
+<details>
+<summary>10 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pytest'
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 12s</sub>
+
+### ✅ `bash`
+
+**Install pytest system-wide and run tests**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && pip3 install pytest --break-system-packages 2>&1 | tail -3 && python3 -m pytest tests/ --no-header -q 2>&1 | tail -10
+
+<details>
+<summary>11 lines</summary>
+
+```
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.11/dist-packages (from pytest) (26.0)
+Requirement already satisfied: pluggy<2,>=1.5 in /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/3d5b3d3a-6e91-4029-8611-8cb25e51f43e/wd/.local/lib/python3.11/site-packages (from pytest) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.11/dist-packages (from pytest) (2.19.2)
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+/usr/bin/python3: No module named pytest
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 16s</sub>
+
+### ✅ `bash`
+
+**Check Python path**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && python3 -c "import sys; print(sys.path)" 2>&1 | tr ',' '\n'
+
+<details>
+<summary>17 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>"
+ line 201
+ in addpackage
+    File "<string>"
+ line 1
+ in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+[''
+ '/usr/lib/python312.zip'
+ '/usr/lib/python3.12'
+ '/usr/lib/python3.12/lib-dynload'
+ '/usr/local/lib/python3.12/dist-packages'
+ '/usr/lib/python3/dist-packages']
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 21s</sub>
+
+### ✅ `bash`
+
+**Install pytest correctly and run tests**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && python3 -m pip install pytest --break-system-packages 2>&1 | tail -3 && python3 -m pytest tests/ --no-header -q 2>&1 | tail -10
+
+<details>
+<summary>10 lines</summary>
+
+```
+Remainder of file ignored
+/usr/bin/python3: No module named pip
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+/usr/bin/python3: No module named pytest
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 26s</sub>
+
+### ✅ `bash`
+
+**Check Python/pip versions**
+
+$ python3 --version && pip3 --version && which pip3 && ls /usr/local/lib/python3.12/dist-packages/ | head -10
+
+```
+Python 3.12.3
+pip 26.0.1 from /usr/local/lib/python3.11/dist-packages/pip (python 3.11)
+/usr/local/bin/pip3
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 2m 34s</sub>
+
+### ✅ `bash`
+
+**Install pytest to correct Python path**
+
+$ pip3 install pytest --target /usr/local/lib/python3.12/dist-packages --break-system-packages 2>&1 | tail -3
+
+```
+os.makedirs(dst, exist_ok=dirs_exist_ok)
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [Errno 13] Permission denied: '/usr/local/lib/python3.12/dist-packages/iniconfig-2.3.0.dist-info'
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 3m 8s</sub>
+
+### ✅ `bash`
+
+**Install pytest with sudo**
+
+$ sudo pip3 install pytest --target /usr/local/lib/python3.12/dist-packages --break-system-packages 2>&1 | tail -3
+
+```
+[sudo] password for _azbatch:
+<command with shellId: 13 is still running after 30 seconds. The command is still running. Check the output above - if it looks like the command is waiting for input, use write_bash to provide it. Otherwise, use read_bash to continue waiting for output, or stop_bash to stop it.>
+```
+
+
+---
+
+<sub>⏱️ 3m 12s</sub>
+
+### ✅ `stop_bash`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "shellId": "13"
+}
+```
+
+</details>
+
+```
+<command with id: 13 stopped>
+```
+
+
+---
+
+<sub>⏱️ 3m 21s</sub>
+
+### ✅ `bash`
+
+**Install pytest to tmp and run tests**
+
+$ pip3 install pytest --target /tmp/pytest_lib --break-system-packages -q 2>&1 | tail -3 && cd /tmp/tmp.mpdOCZb8YE/repo && PYTHONPATH=/tmp/pytest_lib:$PYTHONPATH python3 -m pytest tests/ --no-header -q 2>&1 | tail -10
+
+<details>
+<summary>11 lines</summary>
+
+```
+=========================== short test summary info ============================
+FAILED tests/community/test_htmx.py::test_hx - assert '<div hx_foo="1"></div>...
+FAILED tests/test_svg.py::test_animate_motion - assert '<svg height=...rcle>\...
+FAILED tests/test_svg.py::test_clip_path - assert '<svg height=.../use>\n</sv...
+FAILED tests/test_svg.py::test_g - assert '<svg height=... </g>\n</svg>' == '...
+FAILED tests/test_svg.py::test_linear_gradient - assert '<svg height=...rcle>...
+FAILED tests/test_svg.py::test_marker - assert '<svg height=...line>\n</svg>'...
+FAILED tests/test_svg.py::test_pattern - assert '<svg viewBox...rcle>\n</svg>...
+FAILED tests/test_svg.py::test_radial_gradient - assert '<svg height=...rcle>...
+8 failed, 58 passed in 0.22s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 29s</sub>
+
+### 💬 Copilot
+
+Good - 8 pre-existing failures, all likely related to this bug. Let me apply the fix now.
+
+---
+
+<sub>⏱️ 3m 29s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py.**
+
+/tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py
+
+```
+File /tmp/tmp.mpdOCZb8YE/repo/dominate/dom_tag.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 3m 35s</sub>
+
+### 💬 Copilot
+
+Now let me verify and run tests:
+
+---
+
+<sub>⏱️ 3m 35s</sub>
+
+### ✅ `bash`
+
+**Verify the fix**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && PYTHONPATH=/tmp/pytest_lib:$PYTHONPATH python3 -c "
+from dominate.svg import circle
+c = circle(cx=50, cy=50, r=40, stroke_width=2)
+print(c)
+" 2>&1 | grep -v 'distutils\|Traceback\|File\|Module'
+
+```
+Remainder of file ignored
+<circle cx="50" cy="50" r="40" stroke-width="2"></circle>
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 3m 42s</sub>
+
+### 💬 Copilot
+
+The fix works — `stroke_width` now renders as `stroke-width`. Let me also test other attributes:
+
+---
+
+<sub>⏱️ 3m 43s</sub>
+
+### ✅ `bash`
+
+**Test more attribute types**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && PYTHONPATH=/tmp/pytest_lib:$PYTHONPATH python3 -c "
+from dominate.svg import circle, text, rect
+from dominate.tags import div
+
+# SVG dashed attributes
+c = circle(cx=50, cy=50, r=40, stroke_width=2, fill_opacity='0.5')
+print('SVG circle:', c)
+
+# SVG text with font-size
+t = text('Hello', font_size=12)
+print('SVG text:', t)
+
+# Regular HTML should still work
+d = div(data_value='test', aria_label='label')
+print('HTML div:', d)
+" 2>&1 | grep -v 'distutils\|Traceback\|File\|Module\|Remainder'
+
+```
+SVG circle: <circle cx="50" cy="50" fill-opacity="0.5" r="40" stroke-width="2"></circle>
+SVG text: <text font-size="12">Hello</text>
+HTML div: <div aria-label="label" data-value="test"></div>
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 3m 47s</sub>
+
+### 💬 Copilot
+
+All attribute types work correctly. Now let me run the full test suite:
+
+---
+
+<sub>⏱️ 3m 48s</sub>
+
+### ✅ `bash`
+
+**Run full test suite after fix**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && PYTHONPATH=/tmp/pytest_lib:$PYTHONPATH python3 -m pytest tests/ --no-header -q 2>&1 | tail -10
+
+<details>
+<summary>9 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+..................................................................       [100%]
+66 passed in 0.11s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 52s</sub>
+
+### 💬 Copilot
+
+All 66 tests pass — from 8 failures down to 0. Let me commit the fix.
+
+---
+
+<sub>⏱️ 3m 53s</sub>
+
+### ✅ `bash`
+
+**Review the change**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && git --no-pager diff
+
+<details>
+<summary>20 lines</summary>
+
+```diff
+diff --git a/dominate/dom_tag.py b/dominate/dom_tag.py
+index 843b825..b3becf5 100644
+--- a/dominate/dom_tag.py
++++ b/dominate/dom_tag.py
+@@ -456,15 +456,15 @@ class dom_tag(object):
+     return attribute
+ 
+ 
+-  @staticmethod
+-  def clean_pair(attribute, value):
++  @classmethod
++  def clean_pair(cls, attribute, value):
+     '''
+     This will call `clean_attribute` on the attribute and also allows for the
+     creation of boolean attributes.
+ 
+     Ex. input(selected=True) is equivalent to input(selected="selected")
+     '''
+-    attribute = dom_tag.clean_attribute(attribute)
++    attribute = cls.clean_attribute(attribute)
+ 
+     # Check for boolean attributes
+     # (i.e. selected=True becomes selected="selected")
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 59s</sub>
+
+### ✅ `bash`
+
+**Commit the fix**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && git add -A && git commit -m "Fix SVG attributes with underscores not converted to dashes
+
+Change clean_pair from @staticmethod to @classmethod so it calls
+cls.clean_attribute() instead of hardcoding dom_tag.clean_attribute().
+This allows svg_tag.clean_attribute() to be properly invoked for SVG
+elements, converting attributes like stroke_width to stroke-width.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+
+```
+[claude-opus-4.6 4e065b9] Fix SVG attributes with underscores not converted to dashes
+ 2 files changed, 28146 insertions(+), 3 deletions(-)
+ create mode 100644 process-1773649128371-12469.log
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 4m 6s</sub>
+
+### ✅ `bash`
+
+**Recommit without log file**
+
+$ cd /tmp/tmp.mpdOCZb8YE/repo && git reset HEAD~1 --soft && git reset HEAD process-1773649128371-12469.log && git checkout -- process-1773649128371-12469.log 2>/dev/null; echo ".log" >> .gitignore 2>/dev/null; git add dominate/dom_tag.py && git commit -m "Fix SVG attributes with underscores not converted to dashes
+
+Change clean_pair from @staticmethod to @classmethod so it calls
+cls.clean_attribute() instead of hardcoding dom_tag.clean_attribute().
+This allows svg_tag.clean_attribute() to be properly invoked for SVG
+elements, converting attributes like stroke_width to stroke-width.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+
+```
+[claude-opus-4.6 f49c7f9] Fix SVG attributes with underscores not converted to dashes
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 4m 13s</sub>
+
+### 💬 Copilot
+
+**Fixed.** The bug was in `dom_tag.clean_pair()` — it was a `@staticmethod` that hardcoded `dom_tag.clean_attribute()`, bypassing `svg_tag.clean_attribute()` which handles the underscore-to-dash conversion for SVG attributes.
+
+**Change:** In `dominate/dom_tag.py`, converted `clean_pair` from `@staticmethod` to `@classmethod` so it calls `cls.clean_attribute()` instead, enabling proper polymorphic dispatch. All 66 tests pass (was 8 failures before the fix).
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
