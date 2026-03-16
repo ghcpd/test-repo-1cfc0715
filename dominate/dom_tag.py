@@ -456,15 +456,15 @@ class dom_tag(object):
     return attribute
 
 
-  @staticmethod
-  def clean_pair(attribute, value):
+  @classmethod
+  def clean_pair(cls, attribute, value):
     '''
     This will call `clean_attribute` on the attribute and also allows for the
     creation of boolean attributes.
 
     Ex. input(selected=True) is equivalent to input(selected="selected")
     '''
-    attribute = dom_tag.clean_attribute(attribute)
+    attribute = cls.clean_attribute(attribute)
 
     # Check for boolean attributes
     # (i.e. selected=True becomes selected="selected")
